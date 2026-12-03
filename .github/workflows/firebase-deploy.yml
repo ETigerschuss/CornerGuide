@@ -43,10 +43,10 @@ jobs:
             echo "::notice title=Firebase-Deploy übersprungen::Kein Secret FIREBASE_SERVICE_ACCOUNT oder FIREBASE_TOKEN hinterlegt – siehe README, Abschnitt 'Automatisches Firebase-Deployment'."
           fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.creds.outputs.ok == 'true'
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.creds.outputs.ok == 'true'
         with:
           node-version: 22

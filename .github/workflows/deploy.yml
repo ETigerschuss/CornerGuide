@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       # Never deploy an index.html that src/ would not build.
       - name: Check index.html matches src/
         run: node tools/build.mjs --check
@@ -36,7 +36,7 @@ jobs:
           sed -i "s|<meta name=\"cg-build\" content=\"dev\" />|<meta name=\"cg-build\" content=\"${BUILD}\" />|" index.html
           grep -q "content=\"${BUILD}\"" index.html
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '.'
 
@@ -50,7 +50,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       # GitHub can still be a moment late with the artifact: wait, then try once more.
       - name: Wait before retrying
         if: steps.deployment.outcome == 'failure'
@@ -58,4 +58,4 @@ jobs:
       - name: Deploy to GitHub Pages (second try)
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
