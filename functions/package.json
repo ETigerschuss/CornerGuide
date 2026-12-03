@@ -7,7 +7,7 @@
   "main": "index.js",
   "dependencies": {
     "firebase-admin": "^12.1.0",
-    "firebase-functions": "^5.0.0",
+    "firebase-functions": "^7.4.0",
     "jpeg-js": "^0.4.4"
   },
   "private": true

@@ -9,7 +9,9 @@
  * Requires the Blaze (pay-as-you-go) plan — outbound requests to FCM need it.
  */
 const { onValueCreated, onValueWritten } = require("firebase-functions/v2/database");
-const { logger } = require("firebase-functions");
+// The logger on its own: since firebase-functions 6 the package root is the
+// whole v2 API, which would add ~100 ms to every cold start just for this.
+const logger = require("firebase-functions/logger");
 const admin = require("firebase-admin");
 const lite = require("./lite");
 

@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "firebase": "10.12.2",
-    "firebase-tools": "^13.35.1",
+    "firebase-tools": "^15.38.0",
     "leaflet": "1.9.4",
     "playwright": "1.63.0"
   }

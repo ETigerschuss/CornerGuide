@@ -6,7 +6,7 @@ gleichzeitig, jede mit eigenem Browser-Kontext. Nichts davon berührt die echte 
 
 ## Einmal einrichten
 
-Voraussetzungen: Node 20+, Java 11+ (für die Emulatoren).
+Voraussetzungen: Node 20+, Java 21+ (für die Emulatoren).
 
 ```bash
 cd tests/e2e
